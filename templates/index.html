@@ -1,0 +1,152 @@
+{% extends "base.html" %} {% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-3 font-weight-bold mb-4">Discover the Flavors of India</h1>
+        <p class="lead mb-5 text-white-75">
+            Embark on a culinary journey through the vibrant streets and royal kitchens of India.
+            From the fiery spices of the North to the coconut-infused delicacies of the South,
+            experience the rich tapestry of Indian cuisine powered by modern AI.
+        </p>
+
+        <!-- Interactive Icons Background -->
+        <div class="floating-icons">
+            <i class="fas fa-pepper-hot icon-float delay-1"></i>
+            <i class="fas fa-utensils icon-float delay-2"></i>
+            <i class="fas fa-drumstick-bite icon-float delay-3"></i>
+            <i class="fas fa-concierge-bell icon-float delay-4"></i>
+            <!-- <i class="fas fa-carrot icon-float delay-5"></i> -->
+        </div>
+
+        <a href="#prediction-section" class="btn btn-outline-light btn-lg btn-pill mt-3 smooth-scroll">
+            Start Prediction <i class="fas fa-arrow-down ml-2"></i>
+        </a>
+    </div>
+</section>
+
+<!-- History / Info Section -->
+<section class="info-section py-5">
+    <div class="container">
+        <div class="row align-items-center mb-5">
+            <div class="col-md-6">
+                <h2 class="section-title">The Spice Route</h2>
+                <p class="text-muted">
+                    Indian cuisine encompasses a wide variety of regional and traditional cuisines native to India.
+                    Given the range of diversity in soil type, climate, culture, ethnic group and occupations,
+                    these cuisines vary substantially from each other and use locally available spices, herbs,
+                    vegetables and fruits.
+                </p>
+                <p class="text-muted">
+                    Indian food is also heavily influenced by religious and cultural choices and traditions.
+                    Historical events such as foreign invasions, trade relations and colonialism have played a role in
+                    introducing certain foods to this country.
+                </p>
+            </div>
+            <div class="col-md-6 text-center">
+                <i class="fas fa-mortar-pestle fa-10x text-primary-light"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Prediction Section -->
+<section id="prediction-section" class="prediction-section py-5 bg-light-gradient">
+    <div class="container">
+        <div class="glass-card fadeIn mx-auto">
+            <h2><i class="fas fa-camera-retro mr-2"></i>Identify Your Dish</h2>
+            <p class="mb-4">Upload an image of Indian food to classify it instantly.</p>
+
+            <div>
+                <form id="upload-file" method="post" enctype="multipart/form-data">
+                    <label for="imageUpload" class="upload-label">
+                        <i class="fas fa-cloud-upload-alt mr-2"></i> Choose Image...
+                    </label>
+                    <input type="file" name="file" id="imageUpload" accept=".png, .jpg, .jpeg">
+                </form>
+
+                <div class="image-section" style="display:none;">
+                    <div class="img-preview">
+                        <div id="imagePreview"></div>
+                    </div>
+                    <div>
+                        <button type="button" class="btn btn-predict" id="btn-predict">
+                            <i class="fas fa-magic mr-2"></i> Predict!
+                        </button>
+                    </div>
+                </div>
+
+                <div class="loader" style="display:none;"></div>
+
+                <h3 id="result">
+                    <span> </span>
+                </h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Famous Chefs Section -->
+<section class="chefs-section py-5">
+    <div class="container">
+        <h2 class="text-center section-title mb-5">Legends of Indian Cuisine</h2>
+        <div class="row">
+            <!-- Chef 1 -->
+            <div class="col-md-4 mb-4">
+                <div class="card chef-card h-100 border-0 shadow-sm">
+                    <!-- Placeholder image path, you might need to copy generated images to static folder or route them -->
+                    <div class="chef-img-container">
+                        <!-- We will use a unique class to set background via CSS or inline style if needed, 
+                             but here let's stick to simple img tags if possible, or divs for cover fit -->
+                        <!-- Using a placeholder div that we will style with the generated artifact image -->
+                        <img src="{{ url_for('static', filename='img/sanjeev.png') }}" class="card-img-top chef-img"
+                            alt="Sanjeev Kapoor">
+                    </div>
+                    <div class="card-body text-center">
+                        <h5 class="card-title font-weight-bold">Sanjeev Kapoor</h5>
+                        <p class="card-text text-muted">The face of Indian cuisine, known for "Khana Khazana", the
+                            longest running show of its kind in Asia.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Chef 2 -->
+            <div class="col-md-4 mb-4">
+                <div class="card chef-card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='img/vikas.png') }}" class="card-img-top chef-img"
+                        alt="Vikas Khanna">
+                    <div class="card-body text-center">
+                        <h5 class="card-title font-weight-bold">Vikas Khanna</h5>
+                        <p class="card-text text-muted">Michelin star chef, restaurateur, cookbook writer, filmmaker and
+                            humanitarian.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Chef 3 -->
+            <div class="col-md-4 mb-4">
+                <div class="card chef-card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='img/ranveer.png') }}" class="card-img-top chef-img"
+                        alt="Ranveer Brar">
+                    <div class="card-body text-center">
+                        <h5 class="card-title font-weight-bold">Ranveer Brar</h5>
+                        <p class="card-text text-muted">Celebrity chef, TV show host, judge, and food stylist known for
+                            his passion for traditional recipes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Smooth scroll script
+    document.querySelectorAll('.smooth-scroll').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+
+{% endblock %}
