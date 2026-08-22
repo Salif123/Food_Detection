@@ -16,7 +16,6 @@
             <i class="fas fa-utensils icon-float delay-2"></i>
             <i class="fas fa-drumstick-bite icon-float delay-3"></i>
             <i class="fas fa-concierge-bell icon-float delay-4"></i>
-            <!-- <i class="fas fa-carrot icon-float delay-5"></i> -->
         </div>
 
         <a href="#prediction-section" class="btn btn-outline-light btn-lg btn-pill mt-3 smooth-scroll">
@@ -55,7 +54,7 @@
     <div class="container">
         <div class="glass-card fadeIn mx-auto">
             <h2><i class="fas fa-camera-retro mr-2"></i>Identify Your Dish</h2>
-            <p class="mb-4">Upload an image of Indian food to classify it instantly.</p>
+            <p class="mb-4">Upload an image of Indian food to classify it and view nutritional insights.</p>
 
             <div>
                 <form id="upload-file" method="post" enctype="multipart/form-data">
@@ -71,16 +70,63 @@
                     </div>
                     <div>
                         <button type="button" class="btn btn-predict" id="btn-predict">
-                            <i class="fas fa-magic mr-2"></i> Predict!
+                            <i class="fas fa-magic mr-2"></i> Predict & Analyze!
                         </button>
                     </div>
                 </div>
 
                 <div class="loader" style="display:none;"></div>
 
-                <h3 id="result">
+                <h3 id="result" class="mt-3">
                     <span> </span>
                 </h3>
+
+                <!-- Nutrition & Health Information Module -->
+                <div id="nutrition-card" class="mt-4 text-left" style="display:none;">
+                    <hr class="my-4">
+                    <h4 class="text-center font-weight-bold mb-3" style="color: var(--primary-color);">
+                        <i class="fas fa-heartbeat mr-2"></i>Nutritional Breakdown & Health Insights
+                    </h4>
+                    <div class="row text-center mb-3">
+                        <div class="col-6 col-md-2-4 mb-2">
+                            <div class="macro-box p-2 rounded shadow-sm bg-white border">
+                                <span class="d-block text-muted small">Calories</span>
+                                <strong id="nutr-calories" class="h5 text-danger mb-0">0</strong> <small>kcal</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-2-4 mb-2">
+                            <div class="macro-box p-2 rounded shadow-sm bg-white border">
+                                <span class="d-block text-muted small">Protein</span>
+                                <strong id="nutr-protein" class="h5 text-success mb-0">0</strong> <small>g</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-2-4 mb-2">
+                            <div class="macro-box p-2 rounded shadow-sm bg-white border">
+                                <span class="d-block text-muted small">Carbs</span>
+                                <strong id="nutr-carbs" class="h5 text-warning mb-0">0</strong> <small>g</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-2-4 mb-2">
+                            <div class="macro-box p-2 rounded shadow-sm bg-white border">
+                                <span class="d-block text-muted small">Fats</span>
+                                <strong id="nutr-fats" class="h5 text-info mb-0">0</strong> <small>g</small>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-2-4 mb-2">
+                            <div class="macro-box p-2 rounded shadow-sm bg-white border">
+                                <span class="d-block text-muted small">Fiber</span>
+                                <strong id="nutr-fiber" class="h5 text-primary mb-0">0</strong> <small>g</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="alert alert-info border-0 shadow-sm rounded-lg d-flex align-items-center mb-0">
+                        <i class="fas fa-leaf fa-2x text-success mr-3"></i>
+                        <div>
+                            <strong class="d-block">Health Recommendation</strong>
+                            <span id="nutr-health-tip">--</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -94,42 +140,32 @@
             <!-- Chef 1 -->
             <div class="col-md-4 mb-4">
                 <div class="card chef-card h-100 border-0 shadow-sm">
-                    <!-- Placeholder image path, you might need to copy generated images to static folder or route them -->
                     <div class="chef-img-container">
-                        <!-- We will use a unique class to set background via CSS or inline style if needed, 
-                             but here let's stick to simple img tags if possible, or divs for cover fit -->
-                        <!-- Using a placeholder div that we will style with the generated artifact image -->
-                        <img src="{{ url_for('static', filename='img/sanjeev.png') }}" class="card-img-top chef-img"
-                            alt="Sanjeev Kapoor">
+                        <img src="{{ url_for('static', filename='img/sanjeev.png') }}" class="card-img-top chef-img" alt="Sanjeev Kapoor">
                     </div>
                     <div class="card-body text-center">
                         <h5 class="card-title font-weight-bold">Sanjeev Kapoor</h5>
-                        <p class="card-text text-muted">The face of Indian cuisine, known for "Khana Khazana", the
-                            longest running show of its kind in Asia.</p>
+                        <p class="card-text text-muted">The face of Indian cuisine, known for "Khana Khazana", the longest running show of its kind in Asia.</p>
                     </div>
                 </div>
             </div>
             <!-- Chef 2 -->
             <div class="col-md-4 mb-4">
                 <div class="card chef-card h-100 border-0 shadow-sm">
-                    <img src="{{ url_for('static', filename='img/vikas.png') }}" class="card-img-top chef-img"
-                        alt="Vikas Khanna">
+                    <img src="{{ url_for('static', filename='img/vikas.png') }}" class="card-img-top chef-img" alt="Vikas Khanna">
                     <div class="card-body text-center">
                         <h5 class="card-title font-weight-bold">Vikas Khanna</h5>
-                        <p class="card-text text-muted">Michelin star chef, restaurateur, cookbook writer, filmmaker and
-                            humanitarian.</p>
+                        <p class="card-text text-muted">Michelin star chef, restaurateur, cookbook writer, filmmaker and humanitarian.</p>
                     </div>
                 </div>
             </div>
             <!-- Chef 3 -->
             <div class="col-md-4 mb-4">
                 <div class="card chef-card h-100 border-0 shadow-sm">
-                    <img src="{{ url_for('static', filename='img/ranveer.png') }}" class="card-img-top chef-img"
-                        alt="Ranveer Brar">
+                    <img src="{{ url_for('static', filename='img/ranveer.png') }}" class="card-img-top chef-img" alt="Ranveer Brar">
                     <div class="card-body text-center">
                         <h5 class="card-title font-weight-bold">Ranveer Brar</h5>
-                        <p class="card-text text-muted">Celebrity chef, TV show host, judge, and food stylist known for
-                            his passion for traditional recipes.</p>
+                        <p class="card-text text-muted">Celebrity chef, TV show host, judge, and food stylist known for his passion for traditional recipes.</p>
                     </div>
                 </div>
             </div>

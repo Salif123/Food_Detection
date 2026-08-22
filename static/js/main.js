@@ -3,6 +3,7 @@ $(document).ready(function () {
     $('.image-section').hide();
     $('.loader').hide();
     $('#result').hide();
+    $('#nutrition-card').hide();
 
     // Upload Preview
     function readURL(input) {
@@ -16,21 +17,24 @@ $(document).ready(function () {
             reader.readAsDataURL(input.files[0]);
         }
     }
+    
     $("#imageUpload").change(function () {
         $('.image-section').show();
         $('#btn-predict').show();
-        $('#result').text('');
-        $('#result').hide();
+        $('#result').text('').hide();
+        $('#nutrition-card').hide();
         readURL(this);
     });
 
-    // Predict
+    // Predict & Analyze
     $('#btn-predict').click(function () {
         var form_data = new FormData($('#upload-file')[0]);
 
         // Show loading animation
         $(this).hide();
         $('.loader').show();
+        $('#result').hide();
+        $('#nutrition-card').hide();
 
         // Make prediction by calling api /predict
         $.ajax({
@@ -42,12 +46,43 @@ $(document).ready(function () {
             processData: false,
             async: true,
             success: function (data) {
-                // Get and display the result
                 $('.loader').hide();
-                $('#result').fadeIn(600);
-                $('#result').text(' Result:  ' + data);
-                console.log('Success!');
+                
+                var resultText = "";
+                var nutritionObj = null;
+
+                if (typeof data === 'object' && data !== null) {
+                    resultText = data.result || "Classification Complete";
+                    nutritionObj = data.nutrition;
+                } else {
+                    try {
+                        var parsed = JSON.parse(data);
+                        resultText = parsed.result;
+                        nutritionObj = parsed.nutrition;
+                    } catch (e) {
+                        resultText = data;
+                    }
+                }
+
+                $('#result').fadeIn(600).html('<strong>Result:</strong> ' + resultText);
+
+                if (nutritionObj) {
+                    $('#nutr-calories').text(nutritionObj.calories || 0);
+                    $('#nutr-protein').text(nutritionObj.protein || 0);
+                    $('#nutr-carbs').text(nutritionObj.carbs || 0);
+                    $('#nutr-fats').text(nutritionObj.fats || 0);
+                    $('#nutr-fiber').text(nutritionObj.fiber || 0);
+                    $('#nutr-health-tip').text(nutritionObj.health_tip || "Enjoy in moderation as part of a balanced diet.");
+                    $('#nutrition-card').fadeIn(800);
+                }
+                
+                console.log('Prediction & Nutrition analysis success!');
             },
+            error: function (xhr, status, error) {
+                $('.loader').hide();
+                $('#btn-predict').show();
+                $('#result').fadeIn(600).html('<span class="text-danger">Error processing request. Please try again.</span>');
+            }
         });
     });
 
